@@ -10,6 +10,9 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage[backend=biber,style=ieee,sorting=none,sortcites=true]{biblatex}
+\addbibresource{references.bib}
+
 
 \setstretch{1.0}
 \setlength{\parindent}{0pt}
@@ -17,19 +20,85 @@
 
 \begin{document}
 
-\section{Introduction}
+\section*{AI Use Declaration}
+ChatGPT was used for grammatical fixes, words tailoring, and feedback on the writing. The model used was GPT 6 Sol with High reasoning. I gave the AI each paragraph after writing, then asked it to "give feedback on the paragraph, point out grammatical mistakes or weirdly-phrased sentence without changing the content of the paragraph. don't modify the content of the paragraph and don't rewrite it".
 
+I also used ChatGPT to help me fixed certain issues related to Overleaf, mainly to help integrating my Zotero reading list as a reference file on Overleaf and fix citation ordering issue. 
+
+One more thing that I am unsure whether it is AI, but I think I should include in here is that I used Zotero integration on Overleaf that automatically generates references based on my reading list and citations.
+\section{Introduction}
+% Questions to answer: 
+% - What is sleep-stage monitoring, and why is it important ?
+% Walch, 2019:
+%  + Why's inadequate sleep a problem: around 50-70 mil ppl in US suffer from it. Situation's worsen when they suffer bad sleep frequently. (done)
+% Markun, Sampat, 2020:
+% + Sleep staging is the process of dividing sleep record into 30s-epochs and analyze them with criteria indicating wakefulness and each stage of sleep (done)
+% + Sleep stages usually recorded as one of these classes: W (wake), R (REM sleep), N1 (light sleep), N2 (deeper sleep), and N3 (slow-wave sleep), though the classes might be different for different studies. (done)
+% + Sleep-stage monitoring can help diagnose sleeping disorder.
+% Beattie et al., 2017: Sleep architecture gives information beyond simple sleep/wake detection (done)
+
+Sleep staging is the process of dividing the sleep record into multiple epochs, typically 30-second long, and analyze them with criteria indicating wakefulness and each stage of sleep \cite{markun_clinician-focused_2020}. Sleep stages are usually recorded as one of these classes: W (wake), R (REM sleep), N1 (light sleep), N2 (deeper sleep), and N3 (slow-wave sleep) \cite{markun_clinician-focused_2020}. Although these classes might be different across studies, this sleep architecture provides insights beyond simple sleep/wake detection \cite{beattie_estimation_2017}. Sleep problems are an immense health concern, especially in the United States where around 50-70 million people suffer from poor sleep quality or inadequate sleep. This is more concerning when these problems persist over time rather than happening occasionally \cite{walch_sleep_2019}. However, sleep-stage monitoring can assist in diagnosing certain sleeping disorders by detecting anomalies in the sleep architecture \cite{markun_clinician-focused_2020}.
+
+% - Why is polysomnography (PSG) the reference method ?
+% Walch, 2019:
+%  + PSG is a sleep measurement method that involves a sleep lab, sleep technician, and multiple physiologcal parameters monitoring for 1-2 night (limitation).
+%  + PSG can benefit ppl with sleeping disorders and healthy people if monitored for long. 
+%  te Lindert, 2013:
+%  + PSG remains the gold standard, but it is time-consuming and costly
+% Beattie et al., 2017:
+%  + PSG remains the gold standard for measurement and definition of sleep stages.
+%  Markun & Sampat, 2020:
+%  + PSG records sleeping staging, eye movements, electromyographic tone, respiratort parameters, and electrocardiogram (supports by te Lindert as well)
+% Although many developments have been made to replace PSG, it should still be used as the reference 
+
+Polysomnography (PSG) is the gold standard for sleep measurement \cite{te_lindert_sleep_2013, beattie_estimation_2017}. It is a sleep measurement method that usually involves an overnight stay in a sleep lab and sleep technicians who record physiological parameters such as brain activity through electroencephalography (EEG), eye movements through electrooculography (EOG), muscle activity through electromyography (EMG), respiratory parameters, and electrocardiogram, which are then used to determine sleep stages \cite{walch_sleep_2019, markun_clinician-focused_2020, te_lindert_sleep_2013}. Long-term sleep monitoring can benefit people with sleeping disorders and healthy people seeking to maximize their sleeping quality, though PSG is expensive and time-consuming, so it is difficult to conduct over long periods \cite{walch_sleep_2019, te_lindert_sleep_2013}. Many attempts have been made to enable sleep monitoring outside of the lab environment, however, PSG is still being used as the reference because it records the physiological signals used for standardized stage scoring \cite{te_lindert_sleep_2013}.
+% - What makes consumer wearables attractive for continuous monitoring ?
+% Walch, 2019:
+%  + Actigraphy, wrist-worn accelerometry devices that estimate sleep using movement measurements, have been approved and used as a longitudinal sleep monitoring. (done)
+%  + Problem with actigraphy: expensive, record only movement, fail to classify wake events, no cloud data storage (requires manual data retrieval), no Bluetooth, requires a lot of human contact (for set-up, data record, research team, medicine prescription), no generalization with medical devices from other brands
+% --> Proposed solution: wearable devices
+% te Lindert, 2013:
+%  + Actigraphy was introduced as a cost-efficient yet lower in precision of sleep measurement method (done)
+%  + Advantages over PSG: can be used on uncoopertive patients, can record for multiple days or weeks (done)
+%  + Problems: data and algorithm can be brand-specific and not generalizable
+% Beattie, 2017:
+%  + Sleep staging can be accurately record using wrist-worn device to a reasonable degree (not absolute) over long studies (done)
+%  Fonseca, 2017:
+%  + low cost, easy to use, comfortable, moderate epoch-by-epoch agreement, good agreement in terms of sleep statistics --> wrist-worn device can be used for long-term sleep monitoring (done) 
+%  + More evidence is needed to see if it can complement PSG in clinical practice
+
+Actigraphy was introduced as a more cost-efficient and mobile sleep measurement method \cite{te_lindert_sleep_2013}. It is a wrist-worn accelerometer that estimates sleep using movement measurements \cite{walch_sleep_2019}. Compared to PSG, actigraphy is generally more affordable, and can be used for longitudinal sleep monitoring and on patients who are uncooperative during conventional PSG study \cite{walch_sleep_2019, fonseca_validation_2017, te_lindert_sleep_2013}. However, this method is not perfect. While it is cheaper than prolonged PSG study, an actigraphy is quite expensive for an average consumer \cite{walch_sleep_2019}. Moreover, since actigraphy only records movement, it often misclassifies wake events \cite{walch_sleep_2019, beattie_estimation_2017}. To address these shortcomings, current consumer wearables like the Apple Watch can collect movement measurements from microelectromechanical systems (MEMS) accelerometers and heart rate from photoplethysmography (PPG) \cite{walch_sleep_2019}. By combining these two signals, we can better classify sleep stages than using movement alone.
 \section{Problem Formulation}
+In this project, we investigate the relationship between heart rate and movement data measured using Apple Watch and PSG-labeled sleep stages using the dataset from Walch \cite{walch_motion_nodate}.
+
+We aim to answer two questions:
+\begin{itemize}
+    \item How do heart rate and movement patterns differ across PSG-labeled sleep stages both across participants and within individual participants ?
+    \item Does combining heart rate and movement measurements improve sleep/wake classification compared with using either measurement independently ?
+\end{itemize}
 
 \section{Dataset Description}
+The dataset was from Walch \cite{walch_motion_nodate}, obtained from PhysioNet \cite{pollard_physionet_2026}. It contains Apple Watch acceleration, heart rates, step counts, and PSG-derived sleep-stage labels of 31 subjects, collected at University of Michigan between June 2017 and March 2019. In a more detailed manner, 39 participants attended the experiment, however, three was excluded for having obstructive sleep apnoea, 1 participant was removed because potential REM sleep behavior disorder was discovered during the study, and 4 subjects were removed due to incomplete data \cite{walch_sleep_2019}. In the end, there were 31 participants, 21 of which are female, with a mean age of 29.4 years old. During the study, each participant underwent 7 to 14 days of ambulatory Apple Watch use, then spent one laboratory night with 8 hours of PSG after the period ended. The Apple Watch data was collected during the 7-14 days period and during the laboratory night, while the PSG-labeled sleep was collected during the laboratory night \cite{walch_sleep_2019}.
 
+The acceleration files include timestamps in seconds relative to the start of PSG and triaxial acceleration recorded in $g$. The acquisition rate was not identical across participants, where the first two participants were sampled at 20 Hz, whereas other participants were sampled at 50 Hz \cite{walch_sleep_2019}. The heart rate files contain timestamp in seconds relative to the start of PSG and heart rate measured in beats per minute (bpm). Heart rate measurement was recorded every several seconds \cite{walch_sleep_2019}. The step files contain timestamp relative to the start of PSG and the number of steps in the interval until the next timestamp.
+
+The PSG sleep stages are encoded numerically from 0 to 5 as follows: Wake (0), N1 (1), N2 (2), N3 (3), and REM (5). Sleep stages were scored in 30-second PSG epochs \cite{walch_sleep_2019}. In this project, acceleration and heart rate measurements are used to investigate differences across sleep stages and to predict sleep/wake states, while the PSG labels are used as reference for both analyses.
+%Source and participants
+%Study setup
+%Signals
+%Reference labels
+%Relevance to project
 \section{Methods}
 
 \section{Results}
 
 \section{Conclusion and Discussion}
-
+% While sleep monitoring gives insights about sleep quality and diagnose sleeping disturbance, it cannot be said that sleep monitoring will lead to better sleep quality. This is only for diagnosys, not a medication attempt to solve the problem. 
+% Tracking N3 does not automatically help ppl sleep better
+% PSG is perfectly accurate
+% PSG has no scoring disagreement
+% Not really a problem, but dataset from 2019, the time of writing this is 2026, so Apple Watch are updated quite a lot. The problems visible in this project might alr be solved using latest AW, and there should be a lot more functions other than just accel + HR.
 \clearpage
-\section*{References}
+\printbibliography
 
 \end{document}
