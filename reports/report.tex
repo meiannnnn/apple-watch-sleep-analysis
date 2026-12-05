@@ -89,6 +89,89 @@ The PSG sleep stages are encoded numerically from 0 to 5 as follows: Wake (0), N
 %Reference labels
 %Relevance to project
 \section{Methods}
+\subsection{Data processing}
+% Data selection and inspection
+% - Loaded acceleration, heart rate, and PSG label files separately for each participant using their unique id
+% - Step count data was not used because the research questions did not use it
+% - Examined timestamp ranges, missing values, duplicate timestamps, sleep-stage codes and PSG epoch intervals for an example participant
+% - Wearable measurements extended beyond PSG recording period --> restrict to interval between first PSG and last PSG timestamp + 30s
+The data were loaded from acceleration recordings, heart rate measurements and PSG label files separately for each participant using their unique participant identifier. The dataset also provides step-count files, but they were not used in this project as neither research question relies on it. We first selected the participant in the file list to examine timestamp ranges, missing values, duplcate timestamps, sleep-stage codes, and PSG epoch intervals. We discovered that the measurements extended beyond the PSG recording period, so we restricted the measurement to an interval between the first PSG timestamp and thirty seconds after the last PSG timestamp.
+
+% Data cleaning
+% - Removed wearable records with missing values
+% - Removed identical duplicate records to avoid counting same measurement multiple times
+% - Discovered substantial duplication in HR measurements:
+% + Example participant: 14892 HR records during PSG, 9928 duplicate records -> clean to 4964
+% - For reamining measurements sharing same timestamp:
+% + HR values averaged
+% + Acceleration values averaged along each of the three axes
+The data cleaning process began with removing missing values from the data frame. We discovered that there was a large number of duplicate records in heart rate measurements. For example, the recording file of the selected participant contains 14,892 heart rate records during the PSG recording period, of with 9,928 were duplicate records. To avoid counting the same measurement multiple times, we removed identical duplicate records from the data frame. For the remaining measurements with the same timestamp, we averaged the heart rate values and acceleration values along each of the three axes.
+
+% Temporal alignment
+% - Accel and hr have diff samplking freqs, PSG labels provided in 30s epoch -> Directly merging raw measurements by timestamp would be in appropriate
+% - Assign each measurement to its corresponding 30s epoch using t_epoch = 30 * floor(t / 30)
+% - Aggregated measurements within each epoch (explain in 4.2)
+% - Merged aggregated features with PSG labels using left joins
+% - Preserved PSG epochs even when corresponding wearable measuremetns unavailable
+Since acceleration and heart rate are sampled at different frequencies, while PSG labels are provided in 30-second epochs, merging them directly would make the data temporally misaligned. Thus, we assigned each measurement to its corresponding 30-second epoch using this equation:
+\[ t_{epoch} = 30 \lfloor \frac{t}{30} \rfloor ,\] 
+after which we aggregated measurements within each epoch. Subsequently, the aggregated features were merged with the PSG labels using left joins. The PSG epochs were preserved even when corresponding wearable measurements were unavailable.
+
+% Data quality assessment
+% - Recorded number of accel and HR measurements within each epoch
+% - Initially est. accel sampling freq. using inverse of median interval between consecutinve timestamps -> produced unreliable coverage ests (sth over 100%) -> use 90th percentile of non 0 accel sample counts for each participant as an empirical reference.
+% - Calculated relative acceleration coverage: C_i, e = min({n_i,e} / {Q_0.9, i} ,1): i participants, e epoch, n_ie number of accel measurements, q_0.9 i participant 90th percentile of nonzero epoch sample counts
+% - Accel considered usable when coverage >= 80%
+% - HR usable when at least 1 measurement available
+% - Stored conditions as quality flags rather than immediately deleting epochs
+The number of acceleration and heart rate measurements within each epoch was recorded. Initially, we estimated the acceleration sampling frequency using the inverse of the median interval between consecutive timestamps. However, this method produced unreliable coverage estimates, with some exceeding 100\%. To address this issue, we used the 90\textsuperscript{th} percentile of nonzero acceleration sample counts for each participant as an empirical reference. We then calculated the relative acceleration coverage using 
+\[C_{i, e} = min(\frac{n_{i, e}}{Q_{0.9, i}}, 1) ,\]
+where $i$ and $e$ are the participant and epoch index, $n_{i, e}$ is the number of acceleration measurements for the respective participant and epoch, and $Q_{0.9, i}$ denotes the 90\textsuperscript{th} percentile of nonzero epoch sample counts for that participant. Acceleration data is considered usable when the coverage is greater or equal than 80\%, while heart rate data is usable when at least one measurement is available. The epochs that failed the criteria were not immediately deleted; instead, the results of these quality checks were stored as quality flags. 
+
+% Final dataset construction
+% - Retained only 5 valid PSG sleep stage codes
+% - Constructed binary classifier target: 0 = wake, 1 = sleep
+% - Combined processed data of all 31 participants
+% - Verified that no dupe participant-epoch pairs remained
+% - Exported the consolidated epoch-level dataset as CSV.
+
+The final dataset contained the combined processed data from all 31 participants, with only five valid PSG sleep stage codes retained and an additional target variable. This feature represents binary classification target, where 0 indicates that participant was awake and 1 indicates that participant was in any of the sleep stages. We verified that no duplicate participant-epoch pairs remained, then exported the dataset as a CSV file for subsequent analyses.
+\subsection{Feature extraction}
+% Accel features
+% - Raw accel recorded along ax, ay, az
+% - Combined into scalar accel magnitude using Euclidean norm a_t = sqrt(ax,t^2 + ay,t^2 + az,t^2)
+% - Accel includes contribution of gravity -> calculated Euclidean Norm Minus One (ENMO) to get approx measure of movement intensity: ENMO_T = max(a_t - 1) (1 bcs accel measured in g)
+% - Truncated negative values to 0
+% - Extracted 2 features for each 30s epoch:
+% + Mean_ENMO (motion_mean)
+% + standard dev of accel magnitude (motion_std)
+
+% HR features
+% - HR expressed in bpm so no need conversion
+% - Extracted 2 features for each 30s epoch:
+% + mean hr (hr_mean)
+% + sample std of hr (hr_std)
+% - Mean hr represents typical hr during an epoch, std characterizes short-term fluctuations in recorded hr values
+% - Std undefined when < 2 measurements available -> retained as missing
+
+% Temporal feature extraction
+% -Sleep is temporal process -> 30s epochs may not contain sufficient info to distinguish sleep/wakefulness
+% - Introduced two additional features:
+% + Rolling mean heart rate(hr_rolling)
+% + Rolling mean ENMO (motion_rolling)
+% - Used 150 second time window (5 consecutive 30s epochs)
+% - Calculated rolling avg independently for each participants
+% - Excluded measurements flagged as unusable for rolling within each window
+% - Required <= 1 usable epoch level measurement witing each window
+% - Used only current + preceding epochs, avoiding info from future epochs
+% - Used time-based ratehr than row-based windows to avoid for potential gaps in recordings
+
+% Summary of extracted features
+% Insert table
+\subsection{Exploration analysis}
+\subsection{Statistical analysis}
+\subsection{Classification}
+\subsection{Evaluation}
 
 \section{Results}
 
