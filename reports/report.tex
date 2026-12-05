@@ -145,7 +145,11 @@ The final dataset contained the combined processed data from all 31 participants
 % - Extracted 2 features for each 30s epoch:
 % + Mean_ENMO (motion_mean)
 % + standard dev of accel magnitude (motion_std)
-
+The raw acceleration recordings contain acceleration values along the three axes. We combined them into scalar acceleration magnitude using Euclidean norm:
+\[a_t = \sqrt{a_{x, t}^2 + a_{y, t}^2 + a_{z, t}^2} . \]
+We also noticed that the combined acceleration included contribution of gravity, so we used Euclidean Norm Minus One (ENMO) to calculate the approximate measure of movement intensity:
+\[ENMO_t = max(a_t - 1, 0) ,\]
+which we subtracted the acceleration by one because it is measured in units of $g$, then clipped the negative values to zero. We then extracted mean ENMO (\texttt{motion\_mean}) and the standard deviation of acceleration magnitude (\texttt{motion\_std}) as the former represents movement intensity and the latter captures fluctuations in acceleration.
 % HR features
 % - HR expressed in bpm so no need conversion
 % - Extracted 2 features for each 30s epoch:
@@ -153,6 +157,7 @@ The final dataset contained the combined processed data from all 31 participants
 % + sample std of hr (hr_std)
 % - Mean hr represents typical hr during an epoch, std characterizes short-term fluctuations in recorded hr values
 % - Std undefined when < 2 measurements available -> retained as missing
+In the dataset, heart rate recordings are already expressed in $bpm$, so no additional conversion is needed. For each 30-second epoch, mean heart rate (\texttt{hr\_mean}) and sample standard deviation of heart rate (\texttt{hr\_std}) were extracted. These features represent typical heart rate during an epoch and fluctuations in the recorded heart rate values within the epoch. For epochs with less than two heart rate measurements available, standard deviation could not be calculated, so we marked them as missing for those cases.
 
 % Temporal feature extraction
 % -Sleep is temporal process -> 30s epochs may not contain sufficient info to distinguish sleep/wakefulness
@@ -165,9 +170,29 @@ The final dataset contained the combined processed data from all 31 participants
 % - Required <= 1 usable epoch level measurement witing each window
 % - Used only current + preceding epochs, avoiding info from future epochs
 % - Used time-based ratehr than row-based windows to avoid for potential gaps in recordings
+As sleeping is a temporal process, data captured within a 30-second time window may not contain sufficient information to distinguish sleep from wakefulness. Therefore, we introduced two additional features: rolling mean heart rate (\texttt{hr\_rolling}) and rolling mean ENMO (\texttt{motion\_rolling}). For these two features, we used a 150-second time window, which is equivalent to five consecutive 30-second epochs to calculate rolling averages independently for each participant. Excluded measurements were flagged as unusable for the rolling calculations. The calculation process required at least one usable epoch-level measurement within each rolling window, and it used only current and preceding epochs to avoid information from future epochs. For the first four epochs, we used partial rolling windows instead of discarding them. To account for potential gaps in recording, time-based windows were used instead of row-based windows.
 
 % Summary of extracted features
 % Insert table
+Table~\ref{tab:features} summarizes the extracted features, in which the two mean features are used for the first research question, while the second question utilizes all six extracted features.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of extracted features}
+    \label{tab:features}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Feature} & \textbf{Description} & \textbf{Unit} \\
+        \midrule
+        \texttt{hr\_mean} & Epoch mean heart rate & bpm \\
+        \texttt{hr\_std} & Epoch HR standard deviation & bpm \\
+        \texttt{hr\_rolling} & 150-second rolling mean HR & bpm \\
+        \texttt{motion\_mean} & Epoch mean ENMO & $g$ \\
+        \texttt{motion\_std} & Epoch acceleration magnitude standard deviation & $g$ \\
+        \texttt{motion\_rolling} & 150-second rolling mean ENMO & $g$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 \subsection{Exploration analysis}
 \subsection{Statistical analysis}
 \subsection{Classification}
