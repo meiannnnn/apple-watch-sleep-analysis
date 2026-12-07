@@ -21,7 +21,7 @@
 \begin{document}
 
 \section*{AI Use Declaration}
-ChatGPT was used for grammatical fixes, words tailoring, and feedback on the writing. The model used was GPT 6 Sol with High reasoning. I gave the AI each paragraph after writing, then asked it to "give feedback on the paragraph, point out grammatical mistakes or weirdly-phrased sentence without changing the content of the paragraph. don't modify the content of the paragraph and don't rewrite it".
+ChatGPT was used for grammatical fixes, words tailoring, and feedback on the writing. The model used was GPT 6 Sol with High reasoning. I gave the AI each paragraph after writing, then asked it to "give feedback on the paragraph, point out grammatical mistakes or weirdly-phrased sentence without changing the content of the paragraph. don't modify the content of the paragraph and don't rewrite it". The model was then switched to GPT 6.2 Sol.
 
 I also used ChatGPT to help me fixed certain issues related to Overleaf, mainly to help integrating my Zotero reading list as a reference file on Overleaf and fix citation ordering issue. 
 
@@ -193,10 +193,49 @@ Table~\ref{tab:features} summarizes the extracted features, in which the two mea
         \bottomrule
     \end{tabular}
 \end{table}
-\subsection{Exploration analysis}
+\subsection{Exploratory analysis}
+
+For each sleep stage, we calculated the epoch count, total duration, and proportion of epochs. We filtered heart rate and movement data independently using the quality flags and excluded missing feature values, then we calculated mean, standard deviation, median, minimum and maximum for both signals across sleep stages.
+
+For across-participant analysis, we initially pooled usable epochs from all participants and compared their distribution with box plots. Participants with longer or more complete recording contributed more epochs to the pooled plots, so we also calculated the median heart rate and median movement intensity for each participant within each sleep stage to reduce the influence. These participant-level medians were subsequently compared to reduce the influence of unequal recording lengths.
+
+We plotted the PSG hypnogram alongside the heart rate and movement time series for one recording. We retained the timestamp of missing epochs instead of compressing the timeline. Heatmaps were plotted to visualize individual differences across sleep stage. We centered each participant's heart rate stage medians by subtracting the median of their available stage medians to reduce the influence of individual baseline differences. On the other hand, movement medians were visualized in miligravity units ($mg$) without centering.
+
+Correlations between the two signals were conducted to investigate whether they exhibit similar patterns. For this analysis, we restricted it to epochs with usable measurements from both sensors. Because movement measurements were strongly right-skewed, we used Spearman's rank correlation to assess monotonic association. Correlations were calculated separately for each sleep stage, for each participant, and across all paired epochs. We intended to use these correlations descriptively rather than conducting significance tests on temporally dependent epochs.
 \subsection{Statistical analysis}
+
+While descriptile analysis provides insights into differences across sleep stages, it does not establish statistical significance. Thus, individual epochs from the same participant cannot be assumed to be independent. We tested for differences across the five sleep stages using the Friedman test. The test compares stages within participants using ranks and does not require normally distributed measurements. We tested heart rate and movement separately. For each test, we included only participants with a median for that measure in all five stages.
+
+For each measure, the null hypothesis was that there were no systematic differences in ranks across sleep stages. The alternative hypothesis was that at least one stage tended to rank differently. We applied a Bonferroni correlation across the two tests to control the family-wise error rate. For each test, we calculated the adjusted p-value as
+\[p_{adj} = min(2p, 1), \]
+where $p$ is the unadjusted p-value. We considered adjusted p-values bellow 0.05 statistically significant. 
+
+We calculated Kendall's coefficient of concordance ($W$) as an effect size for each Friedman test:
+\[W = \frac{\chi_F^2}{N(k -1)}, \]
+in which $\chi_F^2$ is the Friedman test statistic, $N$ is the number of participants in the test and $k = 5$ is the number of sleep stages. Kendall
+'s $W$ ranges from 0 to 1, with higher values indicating greater agreement among participants in how they ranked the stages. We did not perform post hoc pairwise tests.
 \subsection{Classification}
+
+We evaluated whether combining heart rate and movement features improved sleep-wake classification. We used the binary target defined in Section 4.1 and retained only epochs that met both sensor-quality criteria and had values for all six features. We used the same set of epochs in every experiments so that differences in performance could be compared on the same observation. 
+
+We compared three feature sets: heart rate alone, movement alone, and both signals combined. We evaluated each feature set with logistic regression and a random forest and used a majority-class classifier as a baseline. We chose logistic regression as an interpretable linear classifier and used a random forest to capture nonlinear relationships and interaction between features. For logistic regression, the features are standardized using parameters estimated fron the training data in each fold and the maximum number of iterations was set to 1,000. The random forest used 100 trees and required at least file samples per leaf to prevent overfitting. We implemented both models in \texttt{scikit-learn} and fixed the random seed at 67. No hyperparameter were tuned. 
+
+We used five-fold stratified group cross-validation because epochs from the same participant can share physiological characteristics. We grouped each epochs by participant ID so that all epochs from a given participant stayed in the same fold. Stratification aimed to keep the sleep and wake proportions similar across folds. We reused the same folds for every configuration and evaluated performance using predictions for the held-out participants in each fold.
 \subsection{Evaluation}
+
+We used balanced accuracy as the primary performance metric because normal accuracy can be dominated by the more common class. Balanced accuracy averages recall for wake and sleep, so each class has equal weight. We also reported ordinary accuracy, macro-F1 score, wake recall, and sleep recall. Macro F1-score gives equal weight to the two class-specific F1-scores, each of which combines precision and recall.
+\[BA = \frac{R_{wake} + R_{sleep}}{2}\]
+\[F_{1, macro} = \frac{F_{1, wake} + F_{1, sleep}}{2}\]
+\[R_c = \frac{TP_c}{TP_c + FN_c}\]
+\[F_{1, c} = \frac{2P_c R_c}{P_c + R_c}\]
+
+Here, $P_c$ and $R_c$ are the precision and recall for class $c$, and $TP_c$ and $FN_c$ are its true positive and false negative counts.
+
+We calculated the overall metrics from pooled out-of-fold predictions. To assess variability across folds, we also calculated balanced accuracy for each fold and summarized it using the mean, standard deviation, minimum, and maximum. We used row-normalized confusion matrices to examine misclassification. Each row represents an actual class, and each column represents a predicted class. By dividing each row by its total, we can compare error rates for wake and sleep despite their unequal frequencies.
+
+For each classifier, we compared the pooled balanced accuracy of the combined feature set with that of the single-signal feature set with better performance. We expressed the difference in percentage points:
+\[\Delta_{fusion} = 100[BA_{combined} - max(BA_{HR}, BA_{motion})].\]
+Positive values indicate higher accuracy with the combined feature set, and negative values indicate lower balanced accuracy. We examined fold-level balanced accuracy to assess how consistent performance was across folds. We did not perform formal significance tests on the differences in classification performance.
 
 \section{Results}
 
