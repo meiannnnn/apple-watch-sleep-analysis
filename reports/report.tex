@@ -238,7 +238,41 @@ For each classifier, we compared the pooled balanced accuracy of the combined fe
 Positive values indicate higher accuracy with the combined feature set, and negative values indicate lower balanced accuracy. We examined fold-level balanced accuracy to assess how consistent performance was across folds. We did not perform formal significance tests on the differences in classification performance.
 
 \section{Results}
+\subsection{Final dataset}
+The processed dataset contained 26,417 valid 30-second PSG epochs from 31 participants, representing approximately 220.14 hours of recording. Each epoch was identified by its participant ID and epoch number, and no duplicate participant-epoch pairs remained after preprocessing.
 
+\begin{table}[htbp]
+    \centering
+    \caption{Distribution of PSG sleep stages}
+    \label{tab:sleep-stage}
+    \begin{tabular}{lrrr}
+        \hline
+        Sleep stage & Epochs & Duration (h) & Proportion (\%) \\
+        \hline
+        Wake & 2,429 & 20.24 & 9.19 \\
+        N1 & 1,821 & 15.18 & 6.89 \\
+        N2 & 12,954 & 107.95 & 49.04 \\
+        N3 & 3,329 & 27.74 & 12.60 \\
+        REM & 5,884 & 49.03 & 22.27 \\
+        \hline
+        \textbf{Total} & \textbf{26,417} & \textbf{220.14} & \textbf{100.00} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+N2 was the most frequent sleep stage, accounting for nearly half of all epochs, while N1 was the least frequent (6.89\%). Across the stages, 90.81\% of epochs were identified as sleep and 9.19\% as wake. The sleep-wake imbalance was nearly ten to one. Table~\ref{tab:sleep-stage} displays the count, duration, and proportion for each stage.
+
+Usable heart rate measurements were available for 25,559 epochs, around 96.75\% of total epochs. Usable movement measurements were available for 24,941 epochs (94.41\%). Both signals were usable in 24,901 epochs (94.26\%), which formed the dataset for the pair correlation analysis. Eleven epochs were excluded for not having all six classification features, leaving 24,890 epochs for classification. All 31 participants were represented in that subset.
+\subsection{Sleep stage analysis}
+\subsubsection{Across-participant analysis}
+Across all usable epochs, wake had the highest mean and median heart rate (67.30 and 66.17 bpm), and N2 had the lowest (62.25 and 62.50 bpm). Median heart rate fell from N1 to N2 and then rose in N3, where it reached 65.83 bpm. The difference between the highest and lowest stage means was less than 5 bpm, while the standard deviation within each stage ranged from 9.34 to 11.43 bpm. The pooled heart rate distributions overlapped substantially (Figure~\ref{fig:pooled-distributions}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/pooled_distributions.pdf}
+    \caption{Pooled distribution of heart rate (bpm) and movement (g) by PSG stage across usable epochs}
+    \label{fig:pooled-distributions}
+\end{figure}
 \section{Conclusion and Discussion}
 % While sleep monitoring gives insights about sleep quality and diagnose sleeping disturbance, it cannot be said that sleep monitoring will lead to better sleep quality. This is only for diagnosys, not a medication attempt to solve the problem. 
 % Tracking N3 does not automatically help ppl sleep better
