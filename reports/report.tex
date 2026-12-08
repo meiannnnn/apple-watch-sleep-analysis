@@ -21,11 +21,11 @@
 \begin{document}
 
 \section*{AI Use Declaration}
-ChatGPT was used for grammatical fixes, words tailoring, and feedback on the writing. The model used was GPT 6 Sol with High reasoning. I gave the AI each paragraph after writing, then asked it to "give feedback on the paragraph, point out grammatical mistakes or weirdly-phrased sentence without changing the content of the paragraph. don't modify the content of the paragraph and don't rewrite it". The model was then switched to GPT 6.2 Sol.
+ChatGPT was used for grammatical fixes, words tailoring, and feedback on the writing. The model used was GPT 6.2 Sol with High reasoning. I gave the AI each paragraph after writing, then asked it to "give feedback on the paragraph, point out grammatical mistakes or weirdly-phrased sentence without changing the content of the paragraph. don't modify the content of the paragraph and don't rewrite it". 
 
-I also used ChatGPT to help me fixed certain issues related to Overleaf, mainly to help integrating my Zotero reading list as a reference file on Overleaf and fix citation ordering issue. 
+At the end of the writing phase, the draft was provided along the rubric and the prompt "read the report carefully, and read the rubric. Points out what could make my report lose points, and guide me on how to fix them rather than fixing by yourself. I noticed that some of the figures take half of the page, so also tell me if its fine for them to be like that or should i fix them".
 
-One more thing that I am unsure whether it is AI, but I think I should include in here is that I used Zotero integration on Overleaf that automatically generates references based on my reading list and citations.
+I also used ChatGPT to help me fixed certain issues related to Overleaf, mainly to help integrating my Zotero reading list as a reference file on Overleaf and fix citation ordering issue. Zotero citation generation was used for the creation of the reference file.
 \section{Introduction}
 % Questions to answer: 
 % - What is sleep-stage monitoring, and why is it important ?
@@ -37,7 +37,7 @@ One more thing that I am unsure whether it is AI, but I think I should include i
 % + Sleep-stage monitoring can help diagnose sleeping disorder.
 % Beattie et al., 2017: Sleep architecture gives information beyond simple sleep/wake detection (done)
 
-Sleep staging is the process of dividing the sleep record into multiple epochs, typically 30-second long, and analyze them with criteria indicating wakefulness and each stage of sleep \cite{markun_clinician-focused_2020}. Sleep stages are usually recorded as one of these classes: W (wake), R (REM sleep), N1 (light sleep), N2 (deeper sleep), and N3 (slow-wave sleep) \cite{markun_clinician-focused_2020}. Although these classes might be different across studies, this sleep architecture provides insights beyond simple sleep/wake detection \cite{beattie_estimation_2017}. Sleep problems are an immense health concern, especially in the United States where around 50-70 million people suffer from poor sleep quality or inadequate sleep. This is more concerning when these problems persist over time rather than happening occasionally \cite{walch_sleep_2019}. However, sleep-stage monitoring can assist in diagnosing certain sleeping disorders by detecting anomalies in the sleep architecture \cite{markun_clinician-focused_2020}.
+Sleep staging is the process of dividing the sleep record into multiple epochs, typically 30-second long, and analyzing them with criteria indicating wakefulness and each stage of sleep \cite{markun_clinician-focused_2020}. Sleep stages are usually recorded as one of these classes: W (wake), R (REM sleep), N1 (light sleep), N2 (deeper sleep), and N3 (slow-wave sleep) \cite{markun_clinician-focused_2020}. Although these classes might be different across studies, this sleep architecture provides insights beyond simple sleep/wake detection \cite{beattie_estimation_2017}. Sleep problems are an immense health concern, especially in the United States where around 50-70 million people suffer from poor sleep quality or inadequate sleep. This is more concerning when these problems persist over time rather than happening occasionally \cite{walch_sleep_2019}. However, sleep-stage monitoring can assist in diagnosing certain sleeping disorders by detecting anomalies in the sleep architecture \cite{markun_clinician-focused_2020}.
 
 % - Why is polysomnography (PSG) the reference method ?
 % Walch, 2019:
@@ -67,7 +67,10 @@ Polysomnography (PSG) is the gold standard for sleep measurement \cite{te_linder
 %  + low cost, easy to use, comfortable, moderate epoch-by-epoch agreement, good agreement in terms of sleep statistics --> wrist-worn device can be used for long-term sleep monitoring (done) 
 %  + More evidence is needed to see if it can complement PSG in clinical practice
 
-Actigraphy was introduced as a more cost-efficient and mobile sleep measurement method \cite{te_lindert_sleep_2013}. It is a wrist-worn accelerometer that estimates sleep using movement measurements \cite{walch_sleep_2019}. Compared to PSG, actigraphy is generally more affordable, and can be used for longitudinal sleep monitoring and on patients who are uncooperative during conventional PSG study \cite{walch_sleep_2019, fonseca_validation_2017, te_lindert_sleep_2013}. However, this method is not perfect. While it is cheaper than prolonged PSG study, an actigraphy is quite expensive for an average consumer \cite{walch_sleep_2019}. Moreover, since actigraphy only records movement, it often misclassifies wake events \cite{walch_sleep_2019, beattie_estimation_2017}. To address these shortcomings, current consumer wearables like the Apple Watch can collect movement measurements from microelectromechanical systems (MEMS) accelerometers and heart rate from photoplethysmography (PPG) \cite{walch_sleep_2019}. By combining these two signals, we can better classify sleep stages than using movement alone.
+Actigraphy was introduced as a more cost-efficient and mobile sleep measurement method \cite{te_lindert_sleep_2013}. It is a wrist-worn accelerometer that estimates sleep using movement measurements \cite{walch_sleep_2019}. Compared to PSG, actigraphy is generally more affordable, and can be used for longitudinal sleep monitoring and on patients who are uncooperative during conventional PSG study \cite{walch_sleep_2019, fonseca_validation_2017, te_lindert_sleep_2013}. However, this method is not perfect. While it is cheaper than prolonged PSG study, an actigraphy device is quite expensive for an average consumer \cite{walch_sleep_2019}. Moreover, since actigraphy only records movement, it often misclassifies wake events \cite{walch_sleep_2019, beattie_estimation_2017}. 
+
+Movement alone can miss periods when a person is awake but not moving \cite{beattie_estimation_2017}. We examined how heart rate and movement varied across PSG stages and tested whether adding heart rate to movement improved sleep/wake classification. We compared participant-level stage medians using Friedman tests and evaluated logistic regression and random forest on participants whose data were excluded from training in each fold. Both signals differed significantly across stages, with greater agreement among participants in how they ranked the stages by movement. Movement was also the stronger single predictor for both classifiers. We also discovered that adding heart rate slightly improved balanced accuracy for logistic regression and reduced it for random forest.
+
 \section{Problem Formulation}
 In this project, we investigate the relationship between heart rate and movement data measured using Apple Watch and PSG-labeled sleep stages using the dataset from Walch \cite{walch_motion_nodate}.
 
@@ -78,7 +81,7 @@ We aim to answer two questions:
 \end{itemize}
 
 \section{Dataset Description}
-The dataset was from Walch \cite{walch_motion_nodate}, obtained from PhysioNet \cite{pollard_physionet_2026}. It contains Apple Watch acceleration, heart rates, step counts, and PSG-derived sleep-stage labels of 31 subjects, collected at University of Michigan between June 2017 and March 2019. In a more detailed manner, 39 participants attended the experiment, however, three was excluded for having obstructive sleep apnoea, 1 participant was removed because potential REM sleep behavior disorder was discovered during the study, and 4 subjects were removed due to incomplete data \cite{walch_sleep_2019}. In the end, there were 31 participants, 21 of which are female, with a mean age of 29.4 years old. During the study, each participant underwent 7 to 14 days of ambulatory Apple Watch use, then spent one laboratory night with 8 hours of PSG after the period ended. The Apple Watch data was collected during the 7-14 days period and during the laboratory night, while the PSG-labeled sleep was collected during the laboratory night \cite{walch_sleep_2019}.
+The dataset was from Walch \cite{walch_motion_nodate}, obtained from PhysioNet \cite{pollard_physionet_2026}. It contains Apple Watch acceleration, heart rates, step counts, and PSG-derived sleep-stage labels of 31 subjects, collected at University of Michigan between June 2017 and March 2019. In a more detailed manner, 39 participants attended the experiment, however, three were excluded for having obstructive sleep apnoea, 1 participant was removed because potential REM sleep behavior disorder was discovered during the study, and 4 subjects were removed due to incomplete data \cite{walch_sleep_2019}. In the end, there were 31 participants, 21 of which are female, with a mean age of 29.4 years old. During the study, each participant underwent 7 to 14 days of ambulatory Apple Watch use, then spent one laboratory night with 8 hours of PSG after the period ended. The Apple Watch data was collected during the 7-14 days period and during the laboratory night, while the PSG-labeled sleep was collected during the laboratory night \cite{walch_sleep_2019}.
 
 The acceleration files include timestamps in seconds relative to the start of PSG and triaxial acceleration recorded in $g$. The acquisition rate was not identical across participants, where the first two participants were sampled at 20 Hz, whereas other participants were sampled at 50 Hz \cite{walch_sleep_2019}. The heart rate files contain timestamp in seconds relative to the start of PSG and heart rate measured in beats per minute (bpm). Heart rate measurement was recorded every several seconds \cite{walch_sleep_2019}. The step files contain timestamp relative to the start of PSG and the number of steps in the interval until the next timestamp.
 
@@ -95,7 +98,7 @@ The PSG sleep stages are encoded numerically from 0 to 5 as follows: Wake (0), N
 % - Step count data was not used because the research questions did not use it
 % - Examined timestamp ranges, missing values, duplicate timestamps, sleep-stage codes and PSG epoch intervals for an example participant
 % - Wearable measurements extended beyond PSG recording period --> restrict to interval between first PSG and last PSG timestamp + 30s
-The data were loaded from acceleration recordings, heart rate measurements and PSG label files separately for each participant using their unique participant identifier. The dataset also provides step-count files, but they were not used in this project as neither research question relies on it. We first selected the participant in the file list to examine timestamp ranges, missing values, duplcate timestamps, sleep-stage codes, and PSG epoch intervals. We discovered that the measurements extended beyond the PSG recording period, so we restricted the measurement to an interval between the first PSG timestamp and thirty seconds after the last PSG timestamp.
+The data were loaded from acceleration recordings, heart rate measurements and PSG label files separately for each participant using their unique participant identifier. The dataset also provides step-count files, but they were not used in this project as neither research question relies on it. We first selected the participant in the file list to examine timestamp ranges, missing values, duplicate timestamps, sleep-stage codes, and PSG epoch intervals. We discovered that the measurements extended beyond the PSG recording period, so we restricted the measurement to an interval between the first PSG timestamp and thirty seconds after the last PSG timestamp.
 
 % Data cleaning
 % - Removed wearable records with missing values
@@ -105,7 +108,7 @@ The data were loaded from acceleration recordings, heart rate measurements and P
 % - For reamining measurements sharing same timestamp:
 % + HR values averaged
 % + Acceleration values averaged along each of the three axes
-The data cleaning process began with removing missing values from the data frame. We discovered that there was a large number of duplicate records in heart rate measurements. For example, the recording file of the selected participant contains 14,892 heart rate records during the PSG recording period, of with 9,928 were duplicate records. To avoid counting the same measurement multiple times, we removed identical duplicate records from the data frame. For the remaining measurements with the same timestamp, we averaged the heart rate values and acceleration values along each of the three axes.
+The data cleaning process began with removing missing values from the data frame. We discovered that there was a large number of duplicate records in heart rate measurements. For example, the recording file of the selected participant contains 14,892 heart rate records during the PSG recording period, of which 9,928 were duplicate records. To avoid counting the same measurement multiple times, we removed identical duplicate records from the data frame. For the remaining measurements with the same timestamp, we averaged the heart rate values and acceleration values along each of the three axes.
 
 % Temporal alignment
 % - Accel and hr have diff samplking freqs, PSG labels provided in 30s epoch -> Directly merging raw measurements by timestamp would be in appropriate
@@ -126,7 +129,7 @@ after which we aggregated measurements within each epoch. Subsequently, the aggr
 % - Stored conditions as quality flags rather than immediately deleting epochs
 The number of acceleration and heart rate measurements within each epoch was recorded. Initially, we estimated the acceleration sampling frequency using the inverse of the median interval between consecutive timestamps. However, this method produced unreliable coverage estimates, with some exceeding 100\%. To address this issue, we used the 90\textsuperscript{th} percentile of nonzero acceleration sample counts for each participant as an empirical reference. We then calculated the relative acceleration coverage using 
 \[C_{i, e} = min(\frac{n_{i, e}}{Q_{0.9, i}}, 1) ,\]
-where $i$ and $e$ are the participant and epoch index, $n_{i, e}$ is the number of acceleration measurements for the respective participant and epoch, and $Q_{0.9, i}$ denotes the 90\textsuperscript{th} percentile of nonzero epoch sample counts for that participant. Acceleration data is considered usable when the coverage is greater or equal than 80\%, while heart rate data is usable when at least one measurement is available. The epochs that failed the criteria were not immediately deleted; instead, the results of these quality checks were stored as quality flags. 
+where $i$ and $e$ are the participant and epoch index, $n_{i, e}$ is the number of acceleration measurements for the respective participant and epoch, and $Q_{0.9, i}$ denotes the 90\textsuperscript{th} percentile of nonzero epoch sample counts for that participant. Acceleration data is considered usable when the coverage is greater than or equal to 80\%, while heart rate data is usable when at least one measurement is available. The epochs that failed the criteria were not immediately deleted; instead, the results of these quality checks were stored as quality flags. 
 
 % Final dataset construction
 % - Retained only 5 valid PSG sleep stage codes
@@ -170,7 +173,7 @@ In the dataset, heart rate recordings are already expressed in $bpm$, so no addi
 % - Required <= 1 usable epoch level measurement witing each window
 % - Used only current + preceding epochs, avoiding info from future epochs
 % - Used time-based ratehr than row-based windows to avoid for potential gaps in recordings
-As sleeping is a temporal process, data captured within a 30-second time window may not contain sufficient information to distinguish sleep from wakefulness. Therefore, we introduced two additional features: rolling mean heart rate (\texttt{hr\_rolling}) and rolling mean ENMO (\texttt{motion\_rolling}). For these two features, we used a 150-second time window, which is equivalent to five consecutive 30-second epochs to calculate rolling averages independently for each participant. Excluded measurements were flagged as unusable for the rolling calculations. The calculation process required at least one usable epoch-level measurement within each rolling window, and it used only current and preceding epochs to avoid information from future epochs. For the first four epochs, we used partial rolling windows instead of discarding them. To account for potential gaps in recording, time-based windows were used instead of row-based windows.
+As sleep is a temporal process, data captured within a 30-second time window may not contain sufficient information to distinguish sleep from wakefulness. Therefore, we introduced two additional features: rolling mean heart rate (\texttt{hr\_rolling}) and rolling mean ENMO (\texttt{motion\_rolling}). For these two features, we used a 150-second time window, which is equivalent to five consecutive 30-second epochs to calculate rolling averages independently for each participant. Measurements flagged as unusable were excluded for the rolling calculations. The calculation process required at least one usable epoch-level measurement within each rolling window, and it used only current and preceding epochs to avoid information from future epochs. For the first four epochs, we used partial rolling windows instead of discarding them. To account for potential gaps in recording, time-based windows were used instead of row-based windows.
 
 % Summary of extracted features
 % Insert table
@@ -199,16 +202,16 @@ For each sleep stage, we calculated the epoch count, total duration, and proport
 
 For across-participant analysis, we initially pooled usable epochs from all participants and compared their distribution with box plots. Participants with longer or more complete recording contributed more epochs to the pooled plots, so we also calculated the median heart rate and median movement intensity for each participant within each sleep stage to reduce the influence. These participant-level medians were subsequently compared to reduce the influence of unequal recording lengths.
 
-We plotted the PSG hypnogram alongside the heart rate and movement time series for one recording. We retained the timestamp of missing epochs instead of compressing the timeline. Heatmaps were plotted to visualize individual differences across sleep stage. We centered each participant's heart rate stage medians by subtracting the median of their available stage medians to reduce the influence of individual baseline differences. On the other hand, movement medians were visualized in miligravity units ($mg$) without centering.
+We plotted the PSG hypnogram alongside the heart rate and movement time series for one recording. We retained the timestamp of missing epochs instead of compressing the timeline. Heatmaps were plotted to visualize individual differences across sleep stage. We centered each participant's heart rate stage medians by subtracting the median of their available stage medians to reduce the influence of individual baseline differences. On the other hand, movement medians were visualized in milligravity units ($mg$) without centering.
 
 Correlations between the two signals were conducted to investigate whether they exhibit similar patterns. For this analysis, we restricted it to epochs with usable measurements from both sensors. Because movement measurements were strongly right-skewed, we used Spearman's rank correlation to assess monotonic association. Correlations were calculated separately for each sleep stage, for each participant, and across all paired epochs. We intended to use these correlations descriptively rather than conducting significance tests on temporally dependent epochs.
 \subsection{Statistical analysis}
 
-While descriptile analysis provides insights into differences across sleep stages, it does not establish statistical significance. Thus, individual epochs from the same participant cannot be assumed to be independent. We tested for differences across the five sleep stages using the Friedman test. The test compares stages within participants using ranks and does not require normally distributed measurements. We tested heart rate and movement separately. For each test, we included only participants with a median for that measure in all five stages.
+While descriptive analysis provides insights into differences across sleep stages, it does not establish statistical significance. Thus, individual epochs from the same participant cannot be assumed to be independent. We tested for differences across the five sleep stages using the Friedman test. The test compares stages within participants using ranks and does not require normally distributed measurements. We tested heart rate and movement separately. For each test, we included only participants with a median for that measure in all five stages.
 
-For each measure, the null hypothesis was that there were no systematic differences in ranks across sleep stages. The alternative hypothesis was that at least one stage tended to rank differently. We applied a Bonferroni correlation across the two tests to control the family-wise error rate. For each test, we calculated the adjusted p-value as
+For each measure, the null hypothesis was that there were no systematic differences in ranks across sleep stages. The alternative hypothesis was that at least one stage tended to rank differently. We applied a Bonferroni correction across the two tests to control the family-wise error rate. For each test, we calculated the adjusted p-value as
 \[p_{adj} = min(2p, 1), \]
-where $p$ is the unadjusted p-value. We considered adjusted p-values bellow 0.05 statistically significant. 
+where $p$ is the unadjusted p-value. We considered adjusted p-values below 0.05 statistically significant. 
 
 We calculated Kendall's coefficient of concordance ($W$) as an effect size for each Friedman test:
 \[W = \frac{\chi_F^2}{N(k -1)}, \]
@@ -216,11 +219,11 @@ in which $\chi_F^2$ is the Friedman test statistic, $N$ is the number of partici
 's $W$ ranges from 0 to 1, with higher values indicating greater agreement among participants in how they ranked the stages. We did not perform post hoc pairwise tests.
 \subsection{Classification}
 
-We evaluated whether combining heart rate and movement features improved sleep-wake classification. We used the binary target defined in Section 4.1 and retained only epochs that met both sensor-quality criteria and had values for all six features. We used the same set of epochs in every experiments so that differences in performance could be compared on the same observation. 
+We evaluated whether combining heart rate and movement features improved sleep-wake classification. We used the binary target defined in Section 4.1 and retained only epochs that met both sensor-quality criteria and had values for all six features. We used the same set of epochs in every experiment so that differences in performance could be compared on the same observation. 
 
-We compared three feature sets: heart rate alone, movement alone, and both signals combined. We evaluated each feature set with logistic regression and a random forest and used a majority-class classifier as a baseline. We chose logistic regression as an interpretable linear classifier and used a random forest to capture nonlinear relationships and interaction between features. For logistic regression, the features are standardized using parameters estimated fron the training data in each fold and the maximum number of iterations was set to 1,000. The random forest used 100 trees and required at least file samples per leaf to prevent overfitting. We implemented both models in \texttt{scikit-learn} and fixed the random seed at 67. No hyperparameter were tuned. 
+We compared three feature sets: heart rate alone, movement alone, and both signals combined. We evaluated each feature set with logistic regression and a random forest and used a majority-class classifier as a baseline. We chose logistic regression as an interpretable linear classifier and used a random forest to capture nonlinear relationships and interaction between features. For logistic regression, the features are standardized using parameters estimated from the training data in each fold and the maximum number of iterations was set to 1,000. The random forest used 100 trees and required at least five samples per leaf to prevent overfitting. We implemented both models in \texttt{scikit-learn} and fixed the random seed at 67. No hyperparameters were tuned. 
 
-We used five-fold stratified group cross-validation because epochs from the same participant can share physiological characteristics. We grouped each epochs by participant ID so that all epochs from a given participant stayed in the same fold. Stratification aimed to keep the sleep and wake proportions similar across folds. We reused the same folds for every configuration and evaluated performance using predictions for the held-out participants in each fold.
+We used five-fold stratified group cross-validation because epochs from the same participant can share physiological characteristics. We grouped the epochs by participant ID so that all epochs from a given participant stayed in the same fold. Stratification aimed to keep the sleep and wake proportions similar across folds. We reused the same folds for every configuration and evaluated performance using predictions for the held-out participants in each fold.
 \subsection{Evaluation}
 
 We used balanced accuracy as the primary performance metric because normal accuracy can be dominated by the more common class. Balanced accuracy averages recall for wake and sleep, so each class has equal weight. We also reported ordinary accuracy, macro-F1 score, wake recall, and sleep recall. Macro F1-score gives equal weight to the two class-specific F1-scores, each of which combines precision and recall.
@@ -235,7 +238,7 @@ We calculated the overall metrics from pooled out-of-fold predictions. To assess
 
 For each classifier, we compared the pooled balanced accuracy of the combined feature set with that of the single-signal feature set with better performance. We expressed the difference in percentage points:
 \[\Delta_{fusion} = 100[BA_{combined} - max(BA_{HR}, BA_{motion})].\]
-Positive values indicate higher accuracy with the combined feature set, and negative values indicate lower balanced accuracy. We examined fold-level balanced accuracy to assess how consistent performance was across folds. We did not perform formal significance tests on the differences in classification performance.
+Positive values indicate higher balanced accuracy with the combined feature set, and negative values indicate lower balanced accuracy. We examined fold-level balanced accuracy to assess how consistent performance was across folds. We did not perform formal significance tests on the differences in classification performance.
 
 \section{Results}
 \subsection{Final dataset}
@@ -265,20 +268,144 @@ N2 was the most frequent sleep stage, accounting for nearly half of all epochs, 
 Usable heart rate measurements were available for 25,559 epochs, around 96.75\% of total epochs. Usable movement measurements were available for 24,941 epochs (94.41\%). Both signals were usable in 24,901 epochs (94.26\%), which formed the dataset for the pair correlation analysis. Eleven epochs were excluded for not having all six classification features, leaving 24,890 epochs for classification. All 31 participants were represented in that subset.
 \subsection{Sleep stage analysis}
 \subsubsection{Across-participant analysis}
-Across all usable epochs, wake had the highest mean and median heart rate (67.30 and 66.17 bpm), and N2 had the lowest (62.25 and 62.50 bpm). Median heart rate fell from N1 to N2 and then rose in N3, where it reached 65.83 bpm. The difference between the highest and lowest stage means was less than 5 bpm, while the standard deviation within each stage ranged from 9.34 to 11.43 bpm. The pooled heart rate distributions overlapped substantially (Figure~\ref{fig:pooled-distributions}).
+Across all usable epochs, wake had the highest mean and median heart rate (67.30 and 66.17 bpm), and N2 had the lowest (62.65 and 62.50 bpm). Median heart rate fell from N1 to N2 and then rose in N3, where it reached 65.83 bpm. The difference between the highest and lowest stage means was less than 5 bpm, while the standard deviation within each stage ranged from 9.34 to 11.43 bpm. The pooled heart rate distributions overlapped substantially (Figure~\ref{fig:pooled-distributions}).
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{../figures/pooled_distributions.pdf}
-    \caption{Pooled distribution of heart rate (bpm) and movement (g) by PSG stage across usable epochs}
+    \caption{Pooled distribution of heart rate (bpm) and movement ($g$) by PSG stage across usable epochs}
     \label{fig:pooled-distributions}
 \end{figure}
+
+Wake stood out more clearly in the pooled movement distributions. Median ENMO was 1.498 $mg$ during wake, compared with 0.081 to 0.291 $mg$ across the sleep stages. Movement decreased from N1 through N2 to N3, and the REM median fell between those for N1 and N2. Median movement during wake was about 18.5 times the N3 median, although the distributions still overlapped. Mean ENMO exceeded the median in every stage, consistent with right-skewed movement distributions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/participant_distributions.pdf}
+    \caption{Distributions of participant-level median heart rate (bpm) and movement ($g$)}
+    \label{fig:participant-distributions}
+\end{figure}
+
+The main patterns persisted when each participant contributed one median per available stage for each signal (Figure~\ref{fig:participant-distributions}). For heart rate, wake still had the highest median and N2 the lowest, while the middle 50\% of participant values overlapped across all five stages. The ordering of the other stages shifted: N1 had a slightly higher median than N3 and REM in the participant-level comparison. Regarding movement, wake had the highest median, with considerable variation between participants and overlap with the sleep stages. The ordering among sleep stages also changed. REM fell below N2 and had a median close to N3.
+
+\subsubsection{Within-participant analysis}
+We investigated how heart rate and movement changed over time for participant 4426783 using the recording shown in Figure~\ref{fig:hypnograph}. The recording contained 980 epochs, about 8.17 hours. Heart rate stayed fairly stable during N2, between about 1.5 and 2.4 hours, then varied more during some REM periods. Several movement spikes occurred around wake episodes or transitions between sleep stages. The largest spike reached about 0.09 $g$ during wakefulness, which is about 3.6 hours into the recording. Some wake epochs had very little movement. At around six hours, heart rate rose above 90 bpm with little change in movement.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/hypnogram.pdf}
+    \caption{PSG sleep stages, heart rate, and movement over time
+    for participant 4426783.}
+    \label{fig:hypnograph}
+\end{figure}
+
+The left panel of Figure~\ref{fig:heatmap} shows how centered median heart rate varied across stages for each participant. A negative value means that the heart rate for that stage was below the participant's median across their available stages. Heart rate was relatively low during N2 for many participants, but the stage with the highest median varied. For example, participant 5383425 had a relatively high heart rate during N3, while participant 9961348 had a high heart rate during REM.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/participant_heatmaps.pdf}
+    \caption{Centered median heart rate (left) and median movement in $mg$ (right) by participant and PSG stage. Blank cells indicate unavailable medians.}
+    \label{fig:heatmap}
+\end{figure}
+
+The right panel shows median movement in $mg$. Many participants moved more during wakefulness than during sleep, but there were exceptions. Participant 1066528 had much higher median movement during REM than during wakefulness. On the other hand, participant 3509524 had little movement across all available stages.
+
+\subsubsection{Correlation analysis}
+We calculated Spearman's rank correlation between heart rate and movement using 24,901 paired epochs from all 31 participants. The overall correlation was $\rho = 0.056$, indicating a very weak positive association. This result is consistent with what we saw in the previous section, where heart rate sometimes increased with little change in movement.
+
+The left panel of Figure~\ref{fig:correlations} shows the correlations by PSG stage. Wake had the strongest positive correlation ($\rho = 0.199$), followed by N1 with $\rho = 0.155$. REM was the only stage with a negative correlation ($\rho = -0.049$). The correlations were weak across all stages.
+
+When we calculated a separate correlation for each participant, we found both positive and negative values. As demonstrated in the right subplot of Figure~\ref{fig:correlations}, the coefficients ranged from around $-0.358$ to about $0.626$, with a median of $0.03$. The median was close to zero, but heart rate and movement were more strongly associated for some participants than the pooled result suggested.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/correlations.pdf}
+    \caption{Spearman correlations between heart rate and movement. The left panel shows the overall and stage-specific correlations. The right panel shows the distribution of participant-level correlations.}
+    \label{fig:correlations}
+\end{figure}
+
+\subsubsection{Statistical testing}
+Table~\ref{tab:friedman-results} shows the results of the Friedman tests for heart rate and movement. For each test, we included only participants with a usable median in all five stages, resulting in 29 participants for heart rate and 28 for movement. Both adjusted $p$-values were well below 0.05, so we rejected the null hypothesis for both signals. Heart rate and movement each showed statistically a significant overall difference across stages.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Friedman test results for heart rate and movement across PSG stages.}
+    \label{tab:friedman-results}
+    \begin{tabular}{lrr}
+        \toprule
+         Metric & Heart rate & Movement  \\
+         \midrule
+         Participants & 29 & 28 \\
+         Friedman statistic & 36.097 & 42.074 \\
+         Adjusted $p$-value & $5.53 \times 10^{-7}$ & $3.22 \times 10^{-8}$ \\
+         Kendall's $W$ & 0.311 & 0.376 \\
+         \bottomrule
+    \end{tabular}
+\end{table}
+
+Kendall's $W$ was higher for movement than for heart rate. This suggested that participants agreed more on the order of the stages by movement intensity. The rankings still varied between participants, as shown in Section~5.2.2. We did not perform post hoc pairwise tests, so these results do not tell us which specific pairs of stages differed.
+
+\subsection{Sleep/wake classification}
+\subsubsection{Classification performance}
+The classification dataset contained 24,890 epochs from 31 participants. Of the epochs, 22,747 were labeled as sleep (91.39\%) and 2,143 as wake (8.61\%). The majority classifier predicted sleep for every epoch, so it correctly classified all sleep epochs and missed every wake epoch. This behavior yielded an ordinary accuracy of 91.39\% and a balanced accuracy of 50.00\%. The baseline shows how high ordinary accuracy can be on this dataset even when the classifier misses the entire wake class.
+
+Table~\ref{tab:classification-performance} shows the overall results, and Figure~\ref{fig:classification-performance} compares balanced accuracy across feature sets. All six configurations scored above the majority class baseline in balanced accuracy. With heart rate alone, both models scored below 59\%. With either movement features alone or combined with heart rate, both models achieved more than 69\% balanced accuracy. Logistic regression had higher balanced accuracy than random forest for both feature sets that included movement. Logistic regression with the combined features achieved the highest balanced accuracy of 73.34\%. Logistic regression with movement alone had the highest macro F1-score of 68.62\%, slightly above the score for combined features (68.60\%).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Classification performance based on pooled out-of-fold predictions. All metrics are percentages. LR denotes logistic regression, RF denotes random forest, and BA denotes balanced accuracy.}
+    \label{tab:classification-performance}
+    \begin{tabular}{llrrr}
+        \toprule
+        Model & Features & Accuracy & BA & Macro F1 \\
+        \midrule
+         Majority & --- & 91.39 & 50.00 & 47.75  \\
+         LR & Heart rate & 68.37 & 58.24 & 50.16 \\
+         LR & Movement & 87.95 & 73.01 & 68.62 \\
+         LR & Combined & 87.78 & 73.34 & 68.60 \\
+         RF & Heart rate & 76.04 & 58.74 & 53.63 \\
+         RF & Movement & 83.46 & 70.69 & 63.51 \\
+         RF & Combined & 82.14 & 69.71 & 62.09 \\
+         \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{../figures/classification_performance.pdf}
+    \caption{Balanced accuracy by classifier and feature set. The majority class baseline is 50\%.}
+    \label{fig:classification-performance}
+\end{figure}
+
+Figure~\ref{fig:classification-confusion} demonstrates that sleep recall was higher than wake recall in every setting. For both classifiers, sleep recall was higher with movement alone than with heart rate alone. Logistic regression with the combined features had the highest wake recall of 55.90\%, but it still classified 44.10\% of wake epochs as sleep. Although both models used balanced class weights, wake epochs remained harder to identify.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../figures/confusion_matrices.pdf}
+    \caption{Row-normalized confusion matrices for sleep/wake classification. Rows represent the actual classes, and columns represent the predicted classes.}
+    \label{fig:classification-confusion}
+\end{figure}
+
+\subsubsection{Sensor fusion}
+
+Movement was the best single signal for both classifiers. When we combined heart rate with movement, pooled balanced accuracy increased by 0.33 percentage points for logistic regression and decreased by 0.98 percentage points for random forest. Both changes were small compared with the variation across the five cross-validation folds. For the movement-only and combined feature sets, the standard deviation of balanced accuracy across folds ranged from 3.84 to 4.31 percentage points. Therefore, including heart rate data did not consistently improve sleep/wake classification.
 \section{Conclusion and Discussion}
 % While sleep monitoring gives insights about sleep quality and diagnose sleeping disturbance, it cannot be said that sleep monitoring will lead to better sleep quality. This is only for diagnosys, not a medication attempt to solve the problem. 
 % Tracking N3 does not automatically help ppl sleep better
 % PSG is perfectly accurate
 % PSG has no scoring disagreement
 % Not really a problem, but dataset from 2019, the time of writing this is 2026, so Apple Watch are updated quite a lot. The problems visible in this project might alr be solved using latest AW, and there should be a lot more functions other than just accel + HR.
+
+Overall, we discovered statistically significant differences in both heart rate and movement across the PSG stages. Participants ranked the stages more consistently by movement than by heart rate, though the patterns varied considerably between individuals. Heart rate and movement were weakly correlated. For sleep/wake classification, movement was the strongest single signal for both classifiers. Adding heart rate to movement did not consistently improve balanced accuracy.
+
+Our analysis included 31 participants, each with one night of PSG recorded in a laboratory. Therefore, night-to-night variation could not be assessed, and the patterns we discovered may differ from those in everyday sleeping. We also used a small set of features and two classifiers with fixed settings. The results therefore apply to the dataset, features, and classifiers we tested. Whether heart rate would improve classification with different features or models remains open.
+
+We used PSG as the reference for sleep staging. Conventional PSG scoring involves interpreting physiological signals and assigning a single stage to each 30-second epoch \cite{markun_clinician-focused_2020}. A single label may capture only part of what occurs during an epoch that includes a transition between stages. In supervised learning, reference labels are used to train the model and evaluate its prediction on test data. Uncertainty in those labels can therefore affect how prediction errors are interpreted. Future studies could record scorer confidence and compare performance on epochs with clear and uncertain labels.
+
+A practical question is whether information from a sleep tracker helps people make decisions about their sleep. For example, someone who records a shorter N3 than usual could use subsequent measurements to see whether the change is meaningful and whether it warrants action. The value of sleep monitoring therefore also depends on how clearly the measurements can be interpreted and what guidance they provide.
+
+The recordings used in this project were collected between 2017 and 2019 \cite{walch_sleep_2019}. Repeating the experiment with newer wearables could show whether the findings hold with newer devices and whether additional physiological signals improve classification. Future studies could also test whether providing users with interpretable feedback leads to measurable improvements in sleep quality.
+
 \clearpage
 \printbibliography
 
