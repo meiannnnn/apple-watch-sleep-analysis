@@ -8,6 +8,11 @@ Raw dataset excluded due to its size (550.1 MB compressed and 2.2 GB uncompresse
 
 Processed dataset is included in `data/processed`
 
+The processed data and derived results contain information from [PhysioNet's sleep-accel dataset (v1.0.0)](https://physionet.org/content/sleep-accel/1.0.0/), made available under the [Open Data Commons Attribution License v1.0 (ODC-BY)](https://opendatacommons.org/licenses/by/1-0/). The processed CSV is a derivative of that dataset; its data remain subject to the source license.
+
+Original research publication: [Walch et al. (2019), *Sleep stage prediction with raw acceleration and photoplethysmography heart rate data derived from a consumer wearable device*](https://doi.org/10.1093/sleep/zsz180).
+
+
 ## Project structure
 ```text
 apple-watch-sleep-analysis/
